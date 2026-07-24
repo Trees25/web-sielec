@@ -64,7 +64,7 @@ export default function ProductosDestacados() {
                             transition={{ delay: index * 0.1, duration: 0.5 }}
                             className="group cursor-pointer rounded-2xl overflow-hidden border border-border bg-secondary hover:shadow-xl transition-all duration-300"
                         >
-                            <div className="relative h-64 overflow-hidden bg-muted">
+                            <div className="relative h-48 md:h-64 overflow-hidden bg-muted">
                                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors z-10"></div>
                                 <img
                                     src={cat.imagen}
