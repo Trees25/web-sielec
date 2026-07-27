@@ -2,6 +2,7 @@ import { Menu, X, Phone } from 'lucide-react';
 import Logo from '/logo_sielec.webp';
 import { motion, AnimatePresence } from 'framer-motion';
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Navegacion() {
     const [menuAbierto, setMenuAbierto] = useState(false);
@@ -14,18 +15,21 @@ export default function Navegacion() {
 
                 {/* LOGO */}
                 <div className="flex items-center gap-3">
-                    <img
-                        src={Logo}
-                        alt="Logo Sielec"
-                        className="h-12 md:h-14 w-auto object-contain"
-                    />
+                    <Link to="/">
+                        <img
+                            src={Logo}
+                            alt="Logo Sielec"
+                            className="h-12 md:h-14 w-auto object-contain"
+                        />
+                    </Link>
                 </div>
 
                 {/* ENLACES DE NAVEGACION */}
                 <div className="hidden md:flex items-center gap-8 text-sm font-medium text-sielec-text">
-                    <a href="#automatizacion" className="hover:text-sielec-blue transition-colors">Automatización</a>
-                    <a href="#inyeccion" className="hover:text-sielec-blue transition-colors">Inyección de Polímeros</a>
-                    <a href="#mineria" className="hover:text-sielec-blue transition-colors">Minería</a>
+                    <Link to="/automatizacion" className="hover:text-sielec-blue transition-colors">Automatización</Link>
+                    <Link to="/inyeccion" className="hover:text-sielec-blue transition-colors">Inyección de Polímeros</Link>
+                    <Link to="/mineria" className="hover:text-sielec-blue transition-colors">Minería</Link>
+                    <Link to="/energia-solar" className="hover:text-sielec-blue transition-colors">Energía solar</Link>
                 </div>
 
                 {/* CTA EN EL HEADER 
@@ -55,28 +59,10 @@ export default function Navegacion() {
                         className="md:hidden border-t border-border bg-white overflow-hidden"
                     >
                         <div className="flex flex-col px-4 py-6 space-y-4 shadow-xl">
-                            <a
-                                href="#automatizacion"
-                                onClick={cerrarMenu}
-                                className="text-lg font-medium text-sielec-text hover:text-sielec-blue"
-                            >
-                                Automatización
-                            </a>
-                            <a
-                                href="#inyeccion"
-                                onClick={cerrarMenu}
-                                className="text-lg font-medium text-sielec-text hover:text-sielec-blue"
-                            >
-                                Inyección de Polímeros
-                            </a>
-                            <a
-                                href="#mineria"
-                                onClick={cerrarMenu}
-                                className="text-lg font-medium text-sielec-text hover:text-sielec-blue"
-                            >
-                                Minería
-                            </a>
-
+                            <Link to="/automatizacion" className="text-lg font-medium text-sielec-text hover:text-sielec-blue transition-colors" onClick={cerrarMenu}>Automatización</Link>
+                            <Link to="/inyeccion" className="text-lg font-medium text-sielec-text hover:text-sielec-blue transition-colors" onClick={cerrarMenu} >Inyección de Polímeros</Link>
+                            <Link to="/mineria" className="text-lg font-medium text-sielec-text hover:text-sielec-blue transition-colors" onClick={cerrarMenu} >Minería</Link>
+                            <Link to="/energia-solar" className="text-lg font-medium text-sielec-text hover:text-sielec-blue transition-colors" onClick={cerrarMenu} >Energía solar</Link>
                             {/* CTA Mobile
                             <div className="pt-4 mt-2 border-t border-slate-100">
                                 <a

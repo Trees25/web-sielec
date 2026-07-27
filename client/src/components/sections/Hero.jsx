@@ -32,7 +32,7 @@ export default function Hero() {
                             Representante Oficial FESTO
                         </div>
 
-                        <h1 className="text-5xl md:text-6xl font-extrabold text-sielec-dark leading-[1.1] tracking-tight">
+                        <h1 className="text-4xl md:text-6xl font-extrabold text-sielec-dark leading-[1.1] tracking-tight">
                             Ingeniería e Inyección para una{' '}
                             <span className="text-sielec-blue">Industria Imparable.</span>
                         </h1>
@@ -40,7 +40,7 @@ export default function Hero() {
                         <p className="text-lg md:text-xl text-sielec-text max-w-lg leading-relaxed">
                             Soluciones integrales de automatización y polímeros de alta precisión. Stock permanente en San Juan para eliminar tus tiempos de inactividad.
                         </p>
-
+                        {/* 
                         <div className="flex flex-col sm:flex-row gap-4 mt-4">
                             <button className="flex items-center justify-center gap-2 px-8 py-4 bg-sielec-dark hover:bg-sielec-blue text-white rounded-lg font-bold transition-all shadow-md">
                                 Consultar Stock
@@ -49,7 +49,7 @@ export default function Hero() {
                             <button className="flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-muted text-sielec-dark border border-border rounded-lg font-bold transition-all shadow-sm">
                                 Ingeniería a Medida
                             </button>
-                        </div>
+                        </div> */}
                     </motion.div>
 
                     {/* IMAGEN PRINCIPAL */}
@@ -57,7 +57,7 @@ export default function Hero() {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="relative h-[400px] md:h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl"
+                        className="hidden md:block relative h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl"
                     >
                         <FadeSlider
                             imagenes={[
