@@ -20,6 +20,8 @@ const marcas = [
     { nombre: "Vicunha", logo: "/logos-empresa/vicunha.webp" },
     { nombre: "Viventions", logo: "/logos-empresa/vinventions.webp" },
     { nombre: "Weir", logo: "/logos-empresa/weir.webp" },
+    { nombre: "Hikvision", logo: "/logos-empresa/hikvision.webp" },
+    { nombre: "Edwards", logo: "/logos-empresa/edwards.webp" },
 ];
 
 const SPEED = 50;

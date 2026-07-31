@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Settings, Wrench, Zap, ClipboardList, CheckCircle, HeadphonesIcon } from 'lucide-react';
+import { Settings, Wrench, Zap, ClipboardList, CheckCircle, HeadphonesIcon, Hammer } from 'lucide-react';
 
 const servicios = [
     {
@@ -9,14 +9,19 @@ const servicios = [
         icono: <Settings className="w-8 h-8 text-sielec-blue" />
     },
     {
-        titulo: "Instrumentación y Medición",
-        descripcion: "Equipos Fluke, Phoenix Contact y más. Osciloscopios, pinzas amperométricas y controladores para procesos de alta precisión.",
+        titulo: "Ingeniería a Medida",
+        descripcion: "Trabajos a medida de electrónica, control y automatización industrial.",
+        icono: <Wrench className="w-8 h-8 text-sielec-blue" />
+    },
+    {
+        titulo: "Materiales para la Industria",
+        descripcion: "Equipos de medición, electroválvulas, controladores, sensores y termocuplas.",
         icono: <Zap className="w-8 h-8 text-sielec-blue" />
     },
     {
-        titulo: "Taller de Ingeniería",
-        descripcion: "Fabricación de resistencias a medida, termocuplas y tableros. Laboratorio de ensayo para garantizar robustez en entornos industriales severos.",
-        icono: <Wrench className="w-8 h-8 text-sielec-blue" />
+        titulo: "Mantenimiento y Reparación Industrial",
+        descripcion: "Reparación y mantenimiento de mecánica pesada: puente grúas, motores, pórticos, sistemas de auscultación, tableros y cableados de potencia.",
+        icono: <Hammer className="w-8 h-8 text-sielec-blue" />
     }
 ];
 
@@ -67,7 +72,7 @@ export default function Automatizacion() {
                             <span className="text-sielec-light">nunca para.</span>
                         </h1>
                         <p className="text-xl text-white/70 leading-relaxed">
-                            Somos distribuidores oficiales de FESTO en San Juan. Contamos con stock permanente de componentes neumáticos, instrumentación y equipos de medición para que tu planta jamás se detenga.
+                            Distribuidor oficial FESTO con stock permanente en San Juan. Diseño de tableros eléctricos, instrumentación de procesos y trabajos a medida en ingeniería y control. Optimización de procesos industriales para mantener tu línea de producción siempre operativa.
                         </p>
                     </motion.div>
                 </div>
@@ -86,7 +91,7 @@ export default function Automatizacion() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         {servicios.map((servicio, index) => (
                             <motion.div
                                 key={index}
@@ -142,6 +147,38 @@ export default function Automatizacion() {
                     </div>
                 </div>
             </section>
+
+            <section className="py-16 bg-white border-b border-border">
+                <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+                    {/* Textos alineados a la izquierda (Original) */}
+                    <div className="mb-10 max-w-2xl">
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                            Tipos de Proyectos
+                        </h2>
+                        <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"></div>
+                        <p className="text-lg text-sielec-text">
+                            Ejecutamos proyectos de diferente escala y complejidad para la industria de San Juan y la región.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {[
+                            "Tableros de Control", "Tableros de Transferencia", "Lógicas de Control",
+                            "PLC", "SCADA", "Automatización de Procesos Manuales", "Optimización de Procesos",
+                            "Sistemas de Potencia", "Cableado y Tendido", "Fibras Ópticas", "Sistemas CCTV",
+                            "Control de Accesos", "Detección de Incendio", "Trabajos a Medida",
+                        ].map((tipo) => (
+                            <span
+                                key={tipo}
+                                className="flex items-center justify-center text-center w-full px-4 py-3 bg-secondary border border-border text-sielec-dark text-sm font-semibold rounded-full hover:bg-sielec-blue hover:text-white hover:border-sielec-blue transition-all duration-200 cursor-default"
+                            >
+                                {tipo}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
         </>
     );
 }

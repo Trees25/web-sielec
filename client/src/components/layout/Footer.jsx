@@ -1,7 +1,6 @@
 import React from 'react';
 
 export default function Footer() {
-    // FOOTER PROFESIONAL Y RESPONSIVE (Comentario JS normal antes del return)
     return (
         <footer className="bg-sielec-deepest text-sielec-light py-8 border-t border-slate-800">
             <div className="container mx-auto px-4 md:px-8 max-w-7xl flex flex-col md:flex-row items-center justify-between gap-4 text-sm">

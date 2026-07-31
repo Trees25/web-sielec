@@ -33,8 +33,8 @@ export default function Hero() {
                         </div>
 
                         <h1 className="text-4xl md:text-6xl font-extrabold text-sielec-dark leading-[1.1] tracking-tight">
-                            Ingeniería e Inyección para una{' '}
-                            <span className="text-sielec-blue">Industria Imparable.</span>
+                            Ingeniería, Automatización y Control para una{' '}
+                            <span className="text-sielec-blue">Industria sin límites.</span>
                         </h1>
 
                         <p className="text-lg md:text-xl text-sielec-text max-w-lg leading-relaxed">
@@ -52,7 +52,21 @@ export default function Hero() {
                         </div> */}
                     </motion.div>
 
-                    {/* IMAGEN PRINCIPAL */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                        className="hidden md:block relative h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl"
+                    >
+                        <img
+                            src={inicio_sielec3}
+                            alt="Sede de Sielec S.R.L. en San Juan"
+                            className="w-full h-full object-cover object-center"
+                        />
+                    </motion.div>
+
+
+                    {/* IMAGEN PRINCIPAL aca esta las fotos original que desaparecia y aparecia
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -67,7 +81,7 @@ export default function Hero() {
                             ]}
                             intervalo={5000}
                         />
-                    </motion.div>
+                    </motion.div>  */}
 
                 </div>
             </div>
