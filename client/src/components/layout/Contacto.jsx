@@ -1,5 +1,6 @@
 import React from 'react';
 import { Phone, Mail, MapPin, MessageSquare, Clock } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Contacto() {
     return (
@@ -10,9 +11,16 @@ export default function Contacto() {
 
                     {/* Info de contacto */}
                     <div>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             ¿Listo para optimizar tu planta?
-                        </h2>
+                        </motion.h2>
+
                         <p className="text-lg text-sielec-text mb-10">
                             Comunicate con nuestros ingenieros. Tenemos stock local y capacidad para resolver urgencias industriales.
                         </p>

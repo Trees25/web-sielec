@@ -57,6 +57,16 @@ export default function Automatizacion() {
         <>
             <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
+                <motion.div
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
+                />
+                <motion.div
+                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
+                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
+                />
                 <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -82,10 +92,24 @@ export default function Automatizacion() {
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
 
                     <div className="mb-16 max-w-2xl">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             Automatización y Control Industrial
-                        </h2>
-                        <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"></div>
+                        </motion.h2>
+                        {/*animaciones*/}
+                        <motion.div
+                            initial={{ scaleX: 0, originX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"
+                        />
+
                         <p className="text-lg text-sielec-text leading-relaxed">
                             Proveemos la tecnología y el respaldo técnico necesario para optimizar procesos de manufactura y minimizar el downtime de tu línea de producción.
                         </p>
@@ -111,14 +135,21 @@ export default function Automatizacion() {
                     </div>
 
                 </div>
-            </section>
+            </section >
 
             <section className="py-24 bg-white border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="mb-16 max-w-2xl">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             ¿Cómo trabajamos?
-                        </h2>
+                        </motion.h2>
+
                         <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full" />
                         <p className="text-lg text-sielec-text">
                             Un proceso claro y probado para llevar tu automatización del diagnóstico al resultado.
@@ -152,10 +183,24 @@ export default function Automatizacion() {
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                     {/* Textos alineados a la izquierda (Original) */}
                     <div className="mb-10 max-w-2xl">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             Tipos de Proyectos
-                        </h2>
-                        <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"></div>
+                        </motion.h2>
+
+                        <motion.div
+                            initial={{ scaleX: 0, originX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"
+                        />
+
                         <p className="text-lg text-sielec-text">
                             Ejecutamos proyectos de diferente escala y complejidad para la industria de San Juan y la región.
                         </p>

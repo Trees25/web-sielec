@@ -65,7 +65,13 @@ export default function ProductosDestacados() {
                             <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
                                 Componentes de Primera Línea
                             </h2>
-                            <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"></div>
+                            <motion.div
+                                initial={{ scaleX: 0, originX: 0 }}
+                                whileInView={{ scaleX: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.7, delay: 0.2 }}
+                                className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"
+                            />
                             <p className="text-lg text-sielec-text">
                                 No somos un catálogo digital, somos tu almacén de respaldo. Accedé al stock más grande de San Juan para componentes críticos.
                             </p>

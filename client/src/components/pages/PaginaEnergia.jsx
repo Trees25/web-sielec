@@ -1,5 +1,5 @@
 import React from 'react';
-import Contacto from '../sections/Contacto';
+import Contacto from '../layout/Contacto';
 import EnergiaSolar from '../sections/EnergiaSolar'
 
 export default function PaginaEnergiaSolar() {

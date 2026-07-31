@@ -1,6 +1,6 @@
 import React from 'react';
 import IndustriaInteligente from '../sections/IndustriaInteligente';
-import Contacto from '../sections/Contacto';
+import Contacto from '../layout/Contacto';
 
 export default function PaginaIndustria() {
     return (

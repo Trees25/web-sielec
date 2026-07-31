@@ -17,6 +17,16 @@ export default function Mineria() {
             {/* Hero */}
             <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
+                <motion.div
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
+                />
+                <motion.div
+                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
+                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
+                />
                 <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -41,17 +51,33 @@ export default function Mineria() {
             {/* Soporte Técnico */}
             <section id="mineria" className="py-24 bg-sielec-dark text-white relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,#2d6bbf_0%,#1a2b4a_70%)]"></div>
-
+                <motion.div
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
+                />
+                <motion.div
+                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
+                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
+                />
                 <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <div>
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
                                 <Mountain size={16} /> Alta Cordillera
                             </div>
-                            <h2 className="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight leading-tight">
+                            <motion.h2
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.6 }}
+                                className="text-3xl md:text-4xl font-extrabold text-sielec-light mb-4 tracking-tight"
+                            >
                                 Soporte Técnico en{' '}
                                 <span className="text-sielec-light">Entornos Hostiles.</span>
-                            </h2>
+                            </motion.h2>
+
                             <p className="text-lg text-white/75 leading-relaxed mb-8">
                                 La minería en San Juan no permite fallas. Brindamos automatización y optimización de procesos, soluciones a medida y materiales certificados para entornos corrosivos y de alta exigencia.
                             </p>
@@ -96,9 +122,16 @@ export default function Mineria() {
             <section className="py-24 bg-white border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="mb-16 max-w-2xl">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             Servicios en Detalle
-                        </h2>
+                        </motion.h2>
+
                         <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full" />
                         <p className="text-lg text-sielec-text">
                             Cubrimos todas las necesidades técnicas de una operación minera moderna.
@@ -130,10 +163,24 @@ export default function Mineria() {
             <section className="py-16 bg-white border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="mb-10 max-w-2xl">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             Alcance de Servicios
-                        </h2>
-                        <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"></div>
+                        </motion.h2>
+
+                        <motion.div
+                            initial={{ scaleX: 0, originX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"
+                        />
+
                         <p className="text-lg text-sielec-text">
                             Soluciones integrales para operaciones mineras en ambientes de alta exigencia.
                         </p>

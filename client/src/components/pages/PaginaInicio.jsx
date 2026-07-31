@@ -1,7 +1,7 @@
 import React from 'react';
 import Hero from '../sections/Hero';
-import TrustBadge from '../sections/TrustBadge';
-import Contacto from '../sections/Contacto';
+import TrustBadge from '../layout/TrustBadge';
+import Contacto from '../layout/Contacto';
 import Marca from '../sections/Marca';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -40,10 +40,23 @@ export default function PaginaInicio() {
                 <section className="py-24 bg-white border-b border-border">
                     <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                         <div className="mb-16 max-w-2xl">
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                            <motion.h2
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.6 }}
+                                className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                            >
                                 Nuestras Especialidades
-                            </h2>
-                            <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"></div>
+                            </motion.h2>
+
+                            <motion.div
+                                initial={{ scaleX: 0, originX: 0 }}
+                                whileInView={{ scaleX: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.7, delay: 0.2 }}
+                                className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"
+                            />
                             <p className="text-lg text-sielec-text leading-relaxed">
                                 Más de 30 años brindando soluciones integrales a la industria de San Juan y la región.
                             </p>

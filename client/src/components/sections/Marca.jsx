@@ -8,9 +8,16 @@ export default function Marca() {
             <div className="container mx-auto px-4 md:px-8 max-w-7xl">
 
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4 tracking-tight">
+                    <motion.h2
+                        initial={{ opacity: 0, x: -20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                        className="text-3xl md:text-4xl font-extrabold text-white mb-4 tracking-tight"
+                    >
                         Nuestro Compromiso
-                    </h2>
+                    </motion.h2>
+
                     <div className="h-1.5 w-20 bg-sielec-blue mx-auto rounded-full"></div>
                 </div>
 
