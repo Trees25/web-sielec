@@ -1,14 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Truck, Radio, Zap, HardHat, Wrench, Mountain } from 'lucide-react';
+import { ShieldCheck, Truck, Radio, Zap, HardHat, Wrench, Mountain, Settings } from 'lucide-react';
 
 const servicios = [
-    { titulo: 'Seguridad en Accesos', descripcion: 'Sistemas de control de acceso e ingreso para personal y vehículos en perímetros mineros.', icono: <ShieldCheck className="w-6 h-6 text-sielec-blue" /> },
-    { titulo: 'Mantenimiento de Flota', descripcion: 'Diagnóstico y reparación de sistemas eléctricos y electrónicos en camionetas y camiones fuera de ruta.', icono: <Truck className="w-6 h-6 text-sielec-blue" /> },
-    { titulo: 'Comunicaciones Industriales', descripcion: 'Instalación de sistemas de comunicación para operaciones en zonas de baja conectividad.', icono: <Radio className="w-6 h-6 text-sielec-blue" /> },
-    { titulo: 'Sistemas de Energía', descripcion: 'Instalación y mantenimiento de tableros eléctricos y sistemas de respaldo energético en mina.', icono: <Zap className="w-6 h-6 text-sielec-blue" /> },
-    { titulo: 'Instrumentación de Procesos', descripcion: 'Calibración y mantenimiento de instrumentación crítica para procesos de extracción y concentración.', icono: <Wrench className="w-6 h-6 text-sielec-blue" /> },
-    { titulo: 'Equipamiento de Seguridad', descripcion: 'Provisión de EPP y equipos de seguridad para entornos de riesgo minero.', icono: <HardHat className="w-6 h-6 text-sielec-blue" /> },
+    { titulo: 'Automatización y Control', descripcion: 'Sistemas de automatización y control para procesos mineros, con tecnología robusta apta para entornos de alta exigencia.', icono: <Zap className="w-6 h-6 text-sielec-blue" /> },
+    { titulo: 'Materiales para Ambientes Corrosivos', descripcion: 'Provisión de materiales eléctricos e instrumentación certificados para trabajo en ambientes corrosivos y extremos.', icono: <ShieldCheck className="w-6 h-6 text-sielec-blue" /> },
+    { titulo: 'Optimización de Procesos', descripcion: 'Análisis e implementación de mejoras en procesos productivos para aumentar la eficiencia y reducir el downtime.', icono: <Settings className="w-6 h-6 text-sielec-blue" /> },
+    { titulo: 'Instrumentación de Procesos', descripcion: 'Calibración y mantenimiento de instrumentación crítica para procesos de extracción y concentración.', icono: <Radio className="w-6 h-6 text-sielec-blue" /> },
+    { titulo: 'Sistemas de Energía', descripcion: 'Instalación y mantenimiento de tableros eléctricos y sistemas de respaldo energético en mina.', icono: <Truck className="w-6 h-6 text-sielec-blue" /> },
+    { titulo: 'Mantenimiento de Mecánica Pesada', descripcion: 'Reparación y mantenimiento de puente grúas, motores, pórticos, sistemas de auscultación, tableros y cableados de potencia.', icono: <Wrench className="w-6 h-6 text-sielec-blue" /> },
 ];
 
 export default function Mineria() {
@@ -17,6 +17,16 @@ export default function Mineria() {
             {/* Hero */}
             <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
+                <motion.div
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
+                />
+                <motion.div
+                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
+                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
+                />
                 <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -32,7 +42,7 @@ export default function Mineria() {
                             <span className="text-sielec-light">llegan.</span>
                         </h1>
                         <p className="text-xl text-white/70 leading-relaxed">
-                            La minería en San Juan opera en condiciones extremas. Tenemos la experiencia, el equipamiento y el personal técnico para mantener tu operación activa en la alta cordillera.
+                            La minería en San Juan opera en condiciones extremas. Brindamos servicios de automatización y control, provisión de materiales aptos para ambientes corrosivos y soluciones a medida para mantener tu operación activa.
                         </p>
                     </motion.div>
                 </div>
@@ -41,28 +51,44 @@ export default function Mineria() {
             {/* Soporte Técnico */}
             <section id="mineria" className="py-24 bg-sielec-dark text-white relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,#2d6bbf_0%,#1a2b4a_70%)]"></div>
-
+                <motion.div
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
+                />
+                <motion.div
+                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
+                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
+                />
                 <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <div>
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
                                 <Mountain size={16} /> Alta Cordillera
                             </div>
-                            <h2 className="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight leading-tight">
+                            <motion.h2
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.6 }}
+                                className="text-3xl md:text-4xl font-extrabold text-sielec-light mb-4 tracking-tight"
+                            >
                                 Soporte Técnico en{' '}
                                 <span className="text-sielec-light">Entornos Hostiles.</span>
-                            </h2>
+                            </motion.h2>
+
                             <p className="text-lg text-white/75 leading-relaxed mb-8">
-                                La minería en San Juan no permite fallas. Brindamos mantenimiento, automatización de procesos críticos y sistemas de seguridad para vehículos fuera de ruta (camionetas y camiones mineros).
+                                La minería en San Juan no permite fallas. Brindamos automatización y optimización de procesos, soluciones a medida y materiales certificados para entornos corrosivos y de alta exigencia.
                             </p>
                             <div className="flex flex-col gap-4">
                                 <div className="flex items-center gap-4 bg-white/[0.07] border border-sielec-light/20 p-4 rounded-xl">
                                     <HardHat className="w-8 h-8 text-sielec-light" />
-                                    <span className="font-semibold text-lg">Seguridad en Accesos e Ingresos</span>
+                                    <span className="font-semibold text-lg">Automatización y Control de Procesos</span>
                                 </div>
                                 <div className="flex items-center gap-4 bg-white/[0.07] border border-sielec-light/20 p-4 rounded-xl">
                                     <Wrench className="w-8 h-8 text-sielec-light" />
-                                    <span className="font-semibold text-lg">Mantenimiento de Instrumentación</span>
+                                    <span className="font-semibold text-lg">Soluciones a Medida para Minería</span>
                                 </div>
                             </div>
                         </div>
@@ -96,9 +122,16 @@ export default function Mineria() {
             <section className="py-24 bg-white border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="mb-16 max-w-2xl">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             Servicios en Detalle
-                        </h2>
+                        </motion.h2>
+
                         <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full" />
                         <p className="text-lg text-sielec-text">
                             Cubrimos todas las necesidades técnicas de una operación minera moderna.
@@ -122,6 +155,63 @@ export default function Mineria() {
                                     <p className="text-sm text-sielec-text leading-relaxed">{servicio.descripcion}</p>
                                 </div>
                             </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section className="py-16 bg-white border-b border-border">
+                <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+                    <div className="mb-10 max-w-2xl">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
+                            Alcance de Servicios
+                        </motion.h2>
+
+                        <motion.div
+                            initial={{ scaleX: 0, originX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"
+                        />
+
+                        <p className="text-lg text-sielec-text">
+                            Soluciones integrales para operaciones mineras en ambientes de alta exigencia.
+                        </p>
+                    </div>
+
+                    {/* Contenedor actualizado a Grid responsivo */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {[
+                            "Automatización de Procesos",
+                            "Optimización de Procesos",
+                            "Actualización de Sistemas",
+                            "Mejora de Maquinaria",
+                            "Control de Sistemas",
+                            "Registro de Valores de Procesos",
+                            "Mantenimiento de Mecánica Pesada",
+                            "Puente Grúas y Pórticos",
+                            "Cableados de Potencia",
+                            "Sistemas CCTV",
+                            "Fibra Óptica",
+                            "Control de Accesos",
+                            "Molinetes",
+                            "Detector de Metales",
+                            "Materiales para Ambientes Corrosivos",
+                        ].map((item) => (
+                            <span
+                                key={item}
+                                // Clases actualizadas: flex, centrado, ancho completo y py-3 para mejor proporción
+                                className="flex items-center justify-center text-center w-full px-4 py-3 bg-white border border-border text-sielec-dark text-sm font-semibold rounded-full hover:bg-sielec-blue hover:text-white hover:border-sielec-blue transition-all duration-200 cursor-default"
+                            >
+                                {item}
+                            </span>
                         ))}
                     </div>
                 </div>

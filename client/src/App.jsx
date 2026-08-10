@@ -3,6 +3,7 @@ import PaginaAutomatizacion from "./components/pages/PaginaAutomatizacion";
 import PaginaEnergia from "./components/pages/PaginaEnergia";
 import PaginaInyeccion from "./components/pages/PaginaInyeccion";
 import PaginaMineria from "./components/pages/PaginaMineria";
+import PaginaIndustria from "./components/pages/PaginaIndustria";
 import Pagina404 from "./components/pages/Pagina404";
 import Footer from "./components/layout/Footer";
 import Navegacion from "./components/layout/Navegacion";
@@ -29,6 +30,7 @@ function App() {
         <Route path="/energia-solar" element={<PaginaEnergia />} />
         <Route path="/inyeccion" element={<PaginaInyeccion />} />
         <Route path="/mineria" element={<PaginaMineria />} />
+        <Route path="/industria" element={<PaginaIndustria />} />
       </Routes>
       <Footer />
     </BrowserRouter>

@@ -25,11 +25,12 @@ export default function Navegacion() {
                 </div>
 
                 {/* ENLACES DE NAVEGACION */}
-                <div className="hidden md:flex items-center gap-8 text-sm font-medium text-sielec-text">
+                <div className="hidden md:flex items-center gap-8 text-base font-medium text-sielec-text">
                     <Link to="/automatizacion" className="hover:text-sielec-blue transition-colors">Automatización</Link>
                     <Link to="/inyeccion" className="hover:text-sielec-blue transition-colors">Inyección de Polímeros</Link>
                     <Link to="/mineria" className="hover:text-sielec-blue transition-colors">Minería</Link>
                     <Link to="/energia-solar" className="hover:text-sielec-blue transition-colors">Energía solar</Link>
+                    <Link to="/industria" className="hover:text-sielec-blue transition-colors">Industria Inteligente</Link>
                 </div>
 
                 {/* CTA EN EL HEADER 
@@ -40,7 +41,6 @@ export default function Navegacion() {
                     </button>
                 </div>*/}
 
-                {/* MENU HAMBURGUESA */}
                 <button
                     className="md:hidden text-sielec-dark focus:outline-none"
                     onClick={toggleMenu}
@@ -63,6 +63,8 @@ export default function Navegacion() {
                             <Link to="/inyeccion" className="text-lg font-medium text-sielec-text hover:text-sielec-blue transition-colors" onClick={cerrarMenu} >Inyección de Polímeros</Link>
                             <Link to="/mineria" className="text-lg font-medium text-sielec-text hover:text-sielec-blue transition-colors" onClick={cerrarMenu} >Minería</Link>
                             <Link to="/energia-solar" className="text-lg font-medium text-sielec-text hover:text-sielec-blue transition-colors" onClick={cerrarMenu} >Energía solar</Link>
+                            <Link to="/industria" className="text-lg font-medium text-sielec-text hover:text-sielec-blue transition-colors" onClick={cerrarMenu}>Industria</Link>
+
                             {/* CTA Mobile
                             <div className="pt-4 mt-2 border-t border-slate-100">
                                 <a

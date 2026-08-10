@@ -1,5 +1,6 @@
 import React from 'react';
-import { Phone, Mail, MapPin, MessageSquare } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageSquare, Clock } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Contacto() {
     return (
@@ -10,9 +11,16 @@ export default function Contacto() {
 
                     {/* Info de contacto */}
                     <div>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             ¿Listo para optimizar tu planta?
-                        </h2>
+                        </motion.h2>
+
                         <p className="text-lg text-sielec-text mb-10">
                             Comunicate con nuestros ingenieros. Tenemos stock local y capacidad para resolver urgencias industriales.
                         </p>
@@ -60,6 +68,18 @@ export default function Contacto() {
                                 <div>
                                     <p className="font-bold text-sielec-dark text-lg">Ubicación</p>
                                     <p className="text-sielec-text">Patricias Sanjuaninas 1366 Sur<br />San Juan, Argentina</p>
+                                </div>
+                            </div>
+
+                            {/* Horarios */}
+                            <div className="flex items-start gap-4">
+                                <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center shrink-0">
+                                    <Clock className="text-sielec-blue w-6 h-6" />
+                                </div>
+                                <div>
+                                    <p className="font-bold text-sielec-dark text-lg">Horarios de Atención</p>
+                                    <p className="text-sielec-text">Lunes a Viernes</p>
+                                    <p className="text-sielec-text">8:00 a 13:00 hs. y 14:00 a 18:00 hs.</p>
                                 </div>
                             </div>
                         </div>

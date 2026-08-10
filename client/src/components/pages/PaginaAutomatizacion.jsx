@@ -1,7 +1,7 @@
 import React from 'react';
 import Automatizacion from '../sections/Automatizacion';
 import ProductosDestacados from '../sections/ProductosDestacados';
-import Contacto from '../sections/Contacto';
+import Contacto from '../layout/Contacto';
 
 export default function PaginaAutomatizacion() {
     return (

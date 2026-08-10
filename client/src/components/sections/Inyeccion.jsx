@@ -16,6 +16,16 @@ export default function Inyeccion() {
             {/*Hero */}
             <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
+                <motion.div
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
+                />
+                <motion.div
+                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
+                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
+                />
                 <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -41,10 +51,24 @@ export default function Inyeccion() {
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
 
                     <div className="mb-16">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             Inyección de Polímeros
-                        </h2>
-                        <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"></div>
+                        </motion.h2>
+
+                        <motion.div
+                            initial={{ scaleX: 0, originX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"
+                        />
+
                         <p className="text-lg text-sielec-text max-w-2xl leading-relaxed">
                             Escala, precisión y calidad certificada. Fabricamos piezas complejas para la industria automotriz y de consumo masivo con tolerancias milimétricas.
                         </p>
@@ -105,13 +129,21 @@ export default function Inyeccion() {
                     </div>
                 </div>
             </section>
+
             {/*Capacidades */}
             <section className="py-24 bg-secondary border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="mb-16 max-w-2xl">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <motion.h2
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
                             Capacidades Técnicas
-                        </h2>
+                        </motion.h2>
+
                         <div className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full" />
                         <p className="text-lg text-sielec-text">
                             Infraestructura de última generación para producción en escala con calidad certificada.
@@ -137,12 +169,23 @@ export default function Inyeccion() {
                         <h3 className="text-2xl font-bold text-sielec-dark mb-6">Materiales que procesamos</h3>
                         <div className="flex flex-wrap gap-3">
                             {materiales.map((mat, i) => (
-                                <span key={i} className="px-4 py-2 bg-secondary border border-border rounded-full text-sm font-semibold text-sielec-text">
+                                <span key={i} className="px-4 py-2 bg-secondary border border-border rounded-full text-sm font-semibold text-sielec-text hover:bg-sielec-blue hover:text-white hover:border-sielec-blue transition-all duration-200 cursor-default">
                                     {mat}
                                 </span>
                             ))}
                         </div>
                     </div>
+                    <div className="bg-white rounded-2xl border border-border p-8 md:p-12 mt-6">
+                        <h3 className="text-2xl font-bold text-sielec-dark mb-6">Sectores que abastecemos</h3>
+                        <div className="flex flex-wrap gap-3">
+                            {['Automotriz', 'Librería', 'Industria Eléctrica', 'Consumo Masivo'].map((sector, i) => (
+                                <span key={i} className="px-4 py-2 bg-secondary border border-border rounded-full text-sm font-semibold text-sielec-text hover:bg-sielec-blue hover:text-white hover:border-sielec-blue transition-all duration-200 cursor-default">
+                                    {sector}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
                 </div>
             </section>
         </>

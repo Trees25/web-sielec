@@ -1,6 +1,6 @@
 import React from 'react';
 import Mineria from '../sections/Mineria';
-import Contacto from '../sections/Contacto';
+import Contacto from '../layout/Contacto';
 
 export default function PaginaMineria() {
     return (

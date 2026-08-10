@@ -1,6 +1,6 @@
 import React from 'react';
 import Inyeccion from '../sections/Inyeccion';
-import Contacto from '../sections/Contacto';
+import Contacto from '../layout/Contacto';
 
 export default function PaginaInyeccion() {
     return (
