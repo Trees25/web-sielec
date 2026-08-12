@@ -2,12 +2,13 @@ import { Menu, X, Phone } from 'lucide-react';
 import Logo from '/logo_sielec.webp';
 import { motion, AnimatePresence } from 'framer-motion';
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function Navegacion() {
     const [menuAbierto, setMenuAbierto] = useState(false);
     const toggleMenu = () => setMenuAbierto(!menuAbierto);
     const cerrarMenu = () => setMenuAbierto(false);
+    const { pathname } = useLocation();
 
     return (
         <nav className="sticky top-0 z-50 w-full border-b border-border bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/60">
@@ -26,20 +27,31 @@ export default function Navegacion() {
 
                 {/* ENLACES DE NAVEGACION */}
                 <div className="hidden md:flex items-center gap-8 text-base font-medium text-sielec-text">
-                    <Link to="/automatizacion" className="hover:text-sielec-blue transition-colors">Automatización</Link>
-                    <Link to="/inyeccion" className="hover:text-sielec-blue transition-colors">Inyección de Polímeros</Link>
-                    <Link to="/mineria" className="hover:text-sielec-blue transition-colors">Minería</Link>
-                    <Link to="/energia-solar" className="hover:text-sielec-blue transition-colors">Energía solar</Link>
-                    <Link to="/industria" className="hover:text-sielec-blue transition-colors">Industria Inteligente</Link>
+                    {[
+                        { to: '/automatizacion', label: 'Automatización' },
+                        { to: '/inyeccion', label: 'Inyección de Polímeros' },
+                        { to: '/mineria', label: 'Minería' },
+                        { to: '/energia-solar', label: 'Energía Solar' },
+                        { to: '/industria', label: 'Industria Inteligente' },
+                    ].map(({ to, label }) => {
+                        const activo = pathname === to;
+                        return (
+                            <Link key={to} to={to} className="relative py-1 group">
+                                <span className="transition-colors duration-200"
+                                    style={{ color: activo ? '#2d6bbf' : undefined }}>
+                                    {label}
+                                </span>
+                                {/* Subrayado activo */}
+                                <span className="absolute bottom-0 left-0 h-[2.5px] rounded-full bg-sielec-blue w-full origin-left transition-transform duration-300"
+                                    style={{ transform: activo ? 'scaleX(1)' : 'scaleX(0)' }} />
+                                {/* Subrayado hover */}
+                                {!activo && (
+                                    <span className="absolute bottom-0 left-0 h-[2.5px] rounded-full bg-sielec-blue/40 w-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                                )}
+                            </Link>
+                        );
+                    })}
                 </div>
-
-                {/* CTA EN EL HEADER 
-                <div className="hidden md:flex items-center gap-4">
-                    <button className="flex items-center gap-2 px-5 py-2.5 bg-sielec-blue hover:bg-sielec-dark text-white rounded-md font-semibold transition-all shadow-sm">
-                        <Phone size={18} />
-                        <span>Contacto de Urgencia</span>
-                    </button>
-                </div>*/}
 
                 <button
                     className="md:hidden text-sielec-dark focus:outline-none"

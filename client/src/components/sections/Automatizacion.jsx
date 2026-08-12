@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Settings, Wrench, Zap, ClipboardList, CheckCircle, HeadphonesIcon, Hammer } from 'lucide-react';
+import { Settings, Wrench, Zap, ClipboardList, CheckCircle, HeadphonesIcon, Hammer, Activity, Cpu } from 'lucide-react';
+import controladores from '/controladores.webp';
+import SVGAutomatizacion from '../animaciones/SVGautomatizacion.jsx'
 
 const servicios = [
     {
@@ -53,38 +55,72 @@ const pasos = [
 ];
 
 export default function Automatizacion() {
+    const heroVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.2, // Retraso de 0.2s entre cada elemento
+                delayChildren: 0.1,
+            }
+        }
+    };
+    const itemVariants = {
+        hidden: { opacity: 0, y: 20 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: { duration: 0.6, ease: "easeOut" }
+        }
+    };
     return (
         <>
             <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
+                {/* Fondos y gradientes existentes */}
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
                 <motion.div
                     animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
                     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                     className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
                 />
-                <motion.div
-                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
-                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
-                />
+
                 <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="max-w-3xl"
-                    >
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
-                            <Settings size={16} /> Automatización Industrial
-                        </div>
-                        <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
-                            Tecnología que{' '}
-                            <span className="text-sielec-light">nunca para.</span>
-                        </h1>
-                        <p className="text-xl text-white/70 leading-relaxed">
-                            Distribuidor oficial FESTO con stock permanente en San Juan. Diseño de tableros eléctricos, instrumentación de procesos y trabajos a medida en ingeniería y control. Optimización de procesos industriales para mantener tu línea de producción siempre operativa.
-                        </p>
-                    </motion.div>
+                    {/* Convertimos el contenedor en un Grid de 2 columnas */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                        {/* COLUMNA IZQUIERDA: Textos originales */}
+                        <motion.div
+                            variants={heroVariants} // Asumiendo que agregaste el efecto cascada que charlamos antes
+                            initial="hidden"
+                            animate="visible"
+                            className="max-w-2xl z-10"
+                        >
+                            <motion.h1
+                                variants={itemVariants}
+                                className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight leading-tight"
+                            >
+                                Tecnología que{' '}
+                                <span className="text-sielec-light">nunca para.</span>
+                            </motion.h1>
+                            <motion.p
+                                variants={itemVariants}
+                                className="text-lg md:text-xl text-white/70 leading-relaxed"
+                            >
+                                Distribuidor oficial FESTO con stock permanente en San Juan. Diseño de tableros eléctricos, instrumentación de procesos y trabajos a medida en ingeniería y control. Optimización de procesos industriales para mantener tu línea de producción siempre operativa.
+                            </motion.p>
+                        </motion.div>
+
+                        {/* COLUMNA DERECHA: Composición Visual Animada */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className="hidden lg:block w-full h-[500px]"
+                        >
+                            <SVGAutomatizacion />
+                        </motion.div>
+
+                    </div>
                 </div>
             </section>
 

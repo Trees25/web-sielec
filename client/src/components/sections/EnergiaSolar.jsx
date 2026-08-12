@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sun, Zap, BarChart3, Leaf, TrendingDown, Shield, Clock, Droplets, FileText } from 'lucide-react';
+import HeroSolar from '../animaciones/HeroEnergiaSolar.jsx'; // Asegúrate de que la ruta sea correcta
+// import AnimacionEnergia from '../animaciones/SVGEnergiaSolar.jsx'; // Comentado hasta que decidas dónde ubicarlo
 
 const servicios = [
     {
@@ -35,47 +37,16 @@ const beneficios = [
 export default function EnergiaSolar() {
     return (
         <>
-            {/*Hero*/}
-            <section className="bg-sielec-dark text-white py-24 relative overflow-hidden" >
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
-                <motion.div
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
-                />
-                <motion.div
-                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
-                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
-                />
-                <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="max-w-3xl"
-                    >
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
-                            <Sun size={16} /> Energía Solar Industrial
-                        </div>
-                        <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
-                            El sol trabaja.{' '}
-                            <span className="text-sielec-light">Vos ahorrás.</span>
-                        </h1>
-                        <p className="text-xl text-white/70 leading-relaxed">
-                            San Juan tiene más de 300 días de sol al año. Convertimos esa energía en una ventaja competitiva real para proyectos industriales, comerciales y agrícolas, con instalaciones de alta eficiencia.
-                        </p>
-                    </motion.div>
-                </div>
-            </section >
+            {/* 1. Incorporamos el nuevo Hero animado en lugar del estático */}
+            <HeroSolar />
 
+            {/* 2. Sección de Servicios */}
             <section id="energia_solar" className="py-24 bg-secondary border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-
                     <div className="mb-16 max-w-2xl">
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight">
                             Energía Solar Industrial
-                        </h1>
+                        </h2>
                         <motion.div
                             initial={{ scaleX: 0, originX: 0 }}
                             whileInView={{ scaleX: 1 }}
@@ -83,7 +54,10 @@ export default function EnergiaSolar() {
                             transition={{ duration: 0.7, delay: 0.2 }}
                             className="h-1.5 w-20 bg-sielec-blue mb-6 rounded-full"
                         />
-
+                        {/* Conservé tu excelente copy sobre San Juan del Hero anterior aquí */}
+                        <p className="text-lg text-sielec-text leading-relaxed mb-4">
+                            San Juan tiene más de 300 días de sol al año. Convertimos esa energía en una ventaja competitiva real.
+                        </p>
                         <p className="text-lg text-sielec-text leading-relaxed">
                             Proyectos fotovoltaicos llave en mano para el sector industrial, comercial y agrícola. Sistemas on grid, off grid, bombeo solar, monitoreo vía web y celular, e integración con SCADA y BMS.
                         </p>
@@ -107,6 +81,7 @@ export default function EnergiaSolar() {
                             </motion.div>
                         ))}
                     </div>
+
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -129,7 +104,7 @@ export default function EnergiaSolar() {
                 </div>
             </section>
 
-            {/*Beneficios */}
+            {/* 3. Beneficios */}
             <section className="py-24 bg-secondary border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="mb-16 max-w-2xl">

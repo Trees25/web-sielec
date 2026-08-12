@@ -1,5 +1,5 @@
 import React from 'react';
-import Hero from '../sections/Hero';
+import Hero from '../sections/HeroInicio';
 import TrustBadge from '../layout/TrustBadge';
 import Contacto from '../layout/Contacto';
 import Marca from '../sections/Marca';

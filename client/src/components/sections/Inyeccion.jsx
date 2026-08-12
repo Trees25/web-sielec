@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Factory, ShieldCheck, Cpu } from 'lucide-react';
+import HeroInyeccion from '../animaciones/HeroInyeccion'
 
 const materiales = ['Polipropileno (PP)', 'Poliamida (PA)', 'ABS', 'Polietileno (PE)', 'PVC rígido', 'Acetal (POM)'];
 const capacidades = [
@@ -13,7 +14,8 @@ const capacidades = [
 export default function Inyeccion() {
     return (
         <>
-            {/*Hero */}
+            <HeroInyeccion />
+            {/*Hero viejo
             <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
                 <motion.div
@@ -33,7 +35,7 @@ export default function Inyeccion() {
                         transition={{ duration: 0.5 }}
                         className="max-w-3xl"
                     >
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
+                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
                             <Factory size={16} /> Inyección de Polímeros
                         </div>
                         <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
@@ -45,7 +47,7 @@ export default function Inyeccion() {
                         </p>
                     </motion.div>
                 </div>
-            </section>
+            </section>*/}
 
             <section id="inyeccion" className="py-24 bg-white border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">

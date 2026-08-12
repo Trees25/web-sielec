@@ -55,7 +55,7 @@ const clientes = [
     "Dirección Recursos Energéticos – Diques Ullun, Punta Negra, Cuesta del Viento",
     "Defensa Civil – Predio Central Provincial",
     "Salud Pública – Nuevo Hospital San Roque de Jáchal",
-    "EPSE – Represa Ullun, Cuesta del Viento",
+    "EPSE – Represa Ullun y Represa Cuesta del Viento",
     "Raffo – Planta Monte Verde",
     "AES – Central Sarmiento, La Olla",
 ];
@@ -83,9 +83,9 @@ export default function IndustriaInteligente() {
                         transition={{ duration: 0.5 }}
                         className="max-w-3xl"
                     >
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
+                        {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
                             <Building2 size={16} /> Industria Inteligente · Edificios
-                        </div>
+                        </div> */}
                         <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
                             Edificios que{' '}
                             <span className="text-sielec-light">piensan solos.</span>
