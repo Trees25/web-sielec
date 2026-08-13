@@ -33,7 +33,15 @@ export default function Contacto() {
                                 </div>
                                 <div>
                                     <p className="font-bold text-sielec-dark text-lg">WhatsApp de Urgencias</p>
-                                    <a href="#" className="text-green-600 font-semibold hover:underline">+54 264 6622166</a>
+                                    <a
+                                        href={`https://wa.me/5492646622166?text=${encodeURIComponent(`Hola! Quisiera saber si tienen stock FESTO. `)}`}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className=" text-green-600 font-semibold hover:underline"
+                                        aria-label="WhatsApp"
+                                    >
+                                        (0264) 429-5000
+                                    </a>
                                     <p className="text-sm text-muted-foreground">Respuesta inmediata para stock FESTO.</p>
                                 </div>
                             </div>

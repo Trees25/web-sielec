@@ -24,8 +24,7 @@ const fadeUpVariants = {
 
 export default function HeroMineria() {
     return (
-        <section className="relative min-h-screen bg-sielec-dark text-white overflow-hidden flex items-center justify-center p-8">
-
+        <section className="relative min-h-[80vh] md:min-h-screen bg-sielec-dark text-white overflow-hidden flex flex-col justify-center md:justify-start pt-24 md:pt-15 px-4 md:px-8 pb-20 z-0">
             {/* 1. HAZ DE LUZ INDUSTRIAL: Simula la perforación o el escaneo láser de profundidad */}
             <motion.div
                 initial={{ opacity: 0, scaleY: 0, y: -200 }}

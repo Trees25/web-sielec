@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Thermometer, Lightbulb, Flame, Radio, Network, Gauge, Droplets, Sun, Building2 } from 'lucide-react';
+//import HeroIndustria from '../animaciones/HeroIndustria.jsx'
+import HeroIndustria from '../animaciones/HeroIndustria.jsx';
 
 const servicios = [
     {
@@ -63,7 +65,9 @@ const clientes = [
 export default function IndustriaInteligente() {
     return (
         <>
-            {/* Hero */}
+            <HeroIndustria />
+
+            {/* Hero viejos
             <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
                 <motion.div
@@ -85,7 +89,7 @@ export default function IndustriaInteligente() {
                     >
                         {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
                             <Building2 size={16} /> Industria Inteligente · Edificios
-                        </div> */}
+                        </div> 
                         <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
                             Edificios que{' '}
                             <span className="text-sielec-light">piensan solos.</span>
@@ -95,7 +99,7 @@ export default function IndustriaInteligente() {
                         </p>
                     </motion.div>
                 </div>
-            </section>
+            </section> */}
 
             {/* Servicios */}
             <section id="industria-inteligente" className="py-24 bg-secondary border-b border-border">

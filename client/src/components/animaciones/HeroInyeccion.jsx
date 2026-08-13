@@ -27,8 +27,7 @@ const animationTimes = [0, 0.2, 0.3, 0.5, 0.6, 0.8, 1];
 
 export default function HeroInyeccion() {
     return (
-        <section className="relative min-h-[80vh] md:min-h-screen bg-sielec-dark text-white overflow-hidden flex items-center justify-center p-8 z-0">
-
+        <section className="relative min-h-[80vh] md:min-h-screen bg-sielec-dark text-white overflow-hidden flex flex-col justify-center md:justify-start pt-24 md:pt-15 px-4 md:px-8 pb-20 z-0">
             {/* FONDO: Animación SVG Oscurecida y Expandida */}
             <div className="absolute inset-0 z-0 flex items-center justify-center opacity-50 pointer-events-none">
                 <motion.div

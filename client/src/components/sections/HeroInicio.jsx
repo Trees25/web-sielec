@@ -1,9 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
-import FadeSlider from '../ui/FadeSlider';
-import inicio_sielec from '/inicio_sielec.webp';
-import inicio_sielec2 from '/inicio_sielec2.webp';
-import inicio_sielec3 from '/inicio_sielec3.webp';
+
 
 export default function Hero() {
     return (
@@ -59,7 +55,7 @@ export default function Hero() {
                         className="hidden md:block relative h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl"
                     >
                         <img
-                            src={inicio_sielec3}
+                            src="/inicio_sielec3.jpg"
                             alt="Sede de Sielec S.R.L. en San Juan"
                             className="w-full h-full object-cover object-center"
                         />

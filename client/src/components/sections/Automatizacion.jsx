@@ -75,9 +75,7 @@ export default function Automatizacion() {
     };
     return (
         <>
-            <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
-                {/* Fondos y gradientes existentes */}
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
+            <section className="relative min-h-[80vh] md:min-h-screen bg-sielec-dark text-white overflow-hidden flex flex-col justify-center md:justify-start pt-24 md:pt-15 px-4 md:px-8 pb-20 z-0">                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
                 <motion.div
                     animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
                     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -111,14 +109,18 @@ export default function Automatizacion() {
                         </motion.div>
 
                         {/* COLUMNA DERECHA: Composición Visual Animada */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                            className="hidden lg:block w-full h-[500px]"
-                        >
-                            <SVGAutomatizacion />
-                        </motion.div>
+                        <div className="absolute inset-0 z-0 flex items-center justify-center opacity-25 pointer-events-none lg:relative lg:justify-end lg:opacity-100 lg:h-[500px]">
+
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.8, delay: 0.2 }}
+                                className="w-full"
+                            >
+                                <SVGAutomatizacion />
+                            </motion.div>
+
+                        </div>
 
                     </div>
                 </div>

@@ -24,8 +24,7 @@ const fadeUpVariants = {
 
 export default function HeroSolar() {
     return (
-        <section className="relative min-h-screen bg-sielec-dark text-white overflow-hidden flex items-center justify-center p-8">
-
+        <section className="relative min-h-[80vh] md:min-h-screen bg-sielec-dark text-white overflow-hidden flex flex-col justify-center md:justify-start pt-24 md:pt-15 px-4 md:px-8 pb-20 z-0">
             {/* 1. LUZ SOLAR: Haz de luz proyectado desde arriba hacia abajo */}
             <motion.div
                 initial={{ opacity: 0, scale: 0.8, y: -100 }}
@@ -49,8 +48,7 @@ export default function HeroSolar() {
             >
 
                 {/* Título principal */}
-                <motion.h1 variants={fadeUpVariants} className="text-5xl md:text-7xl font-bold tracking-tight text-slate-100">
-                    Transformá el sol en <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-200">potencia pura</span>
+                <motion.h1 variants={fadeUpVariants} className="font-sans text-5xl md:text-7xl font-extrabold tracking-tight text-slate-100">                    Transformá el sol en <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-200">potencia pura</span>
                 </motion.h1>
 
                 {/* Bajada */}
