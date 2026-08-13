@@ -1,9 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
-import FadeSlider from '../ui/FadeSlider';
-import inicio_sielec from '/inicio_sielec.webp';
-import inicio_sielec2 from '/inicio_sielec2.webp';
-import inicio_sielec3 from '/inicio_sielec3.webp';
+
 
 export default function Hero() {
     return (
@@ -23,14 +19,14 @@ export default function Hero() {
                         transition={{ duration: 0.5 }}
                         className="flex flex-col gap-6"
                     >
-                        {/* Badge */}
+                        {/* Badge 
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted text-sielec-blue text-sm font-semibold w-fit">
                             <span className="relative flex h-2 w-2">
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sielec-light opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-sielec-blue"></span>
                             </span>
                             Representante Oficial FESTO
-                        </div>
+                        </div>*/}
 
                         <h1 className="text-4xl md:text-6xl font-extrabold text-sielec-dark leading-[1.1] tracking-tight">
                             Ingeniería, Automatización y Control para una{' '}
@@ -59,7 +55,7 @@ export default function Hero() {
                         className="hidden md:block relative h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl"
                     >
                         <img
-                            src={inicio_sielec3}
+                            src="/inicio_sielec3.jpg"
                             alt="Sede de Sielec S.R.L. en San Juan"
                             className="w-full h-full object-cover object-center"
                         />
