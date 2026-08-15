@@ -5,7 +5,8 @@ import Contacto from '../layout/Contacto';
 import Marca from '../sections/Marca';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Settings, Factory, HardHat, Sun, ArrowRight } from 'lucide-react';
+// Agregamos Building2 a las importaciones de lucide-react
+import { Settings, Factory, HardHat, Sun, Building2, ArrowRight } from 'lucide-react';
 
 const servicios = [
     {
@@ -25,9 +26,14 @@ const servicios = [
         descripcion: "Evaluación y desarrollo de proyectos fotovoltaicos para cada necesidad. Sistemas on grid y off grid, bombeo solar y medición de consumos.",
         icono: <Sun className="w-7 h-7 text-sielec-blue" />,
         ruta: "/energia-solar"
+    },
+    {
+        titulo: "Industria Inteligente",
+        descripcion: "Integración de sistemas de seguridad, climatización, redes y monitoreo energético para edificios e instalaciones inteligentes.",
+        icono: <Building2 className="w-7 h-7 text-sielec-blue" />,
+        ruta: "/industria"
     }
 ];
-
 
 // --- PAGINA PRINCIPAL ---
 export default function PaginaInicio() {
@@ -62,6 +68,7 @@ export default function PaginaInicio() {
                             </p>
                         </div>
 
+                        {/* TARJETA PRINCIPAL: Automatización */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -73,7 +80,6 @@ export default function PaginaInicio() {
                                 <Settings className="w-10 h-10 text-sielec-light" />
                             </div>
                             <div className="flex-1">
-                                {/*<div className="text-xs font-bold uppercase tracking-widest text-sielec-light mb-2">Especialidad principal</div>*/}
                                 <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-3">Automatización y Control Industrial</h3>
                                 <p className="text-slate-300 leading-relaxed max-w-2xl">
                                     Distribuidor oficial FESTO con stock permanente en San Juan. Diseño de tableros eléctricos, instrumentación de procesos y trabajos a medida en ingeniería y control. Optimización de procesos industriales para mantener tu línea de producción siempre operativa.
@@ -88,8 +94,8 @@ export default function PaginaInicio() {
                             </Link>
                         </motion.div>
 
-                        {/* OTROS SERVICIOS - 3 columnas */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {/* OTROS SERVICIOS - Cambiado a 2 columnas (md:grid-cols-2) */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {servicios.map((servicio, index) => (
                                 <motion.div
                                     key={index}
