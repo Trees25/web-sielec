@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Factory, ShieldCheck, Cpu } from 'lucide-react';
-import HeroInyeccion from '../animaciones/HeroInyeccion'
+import { Factory, ShieldCheck, Cpu, Lightbulb, PenTool, Wrench, Hammer } from 'lucide-react';
+import HeroInyeccion from '../animaciones/HeroInyeccion';
 
 const materiales = ['Polipropileno (PP)', 'Poliamida (PA)', 'ABS', 'Polietileno (PE)', 'PVC rígido', 'Acetal (POM)'];
 const capacidades = [
@@ -11,43 +11,38 @@ const capacidades = [
     { valor: '0%', label: 'Tasa de reclamos', sub: 'Laboratorio de ensayo propio' },
 ];
 
+const pasosInyeccion = [
+    {
+        titulo: 'Planteo del problema',
+        descripcion: 'Comenzamos entendiendo a fondo tu necesidad. Analizamos los requerimientos técnicos, el entorno de aplicación de la pieza y las exigencias del proyecto para definir el camino óptimo.',
+        icono: Lightbulb
+    },
+    {
+        titulo: 'Diseño de la pieza en conjunto',
+        descripcion: 'Trabajamos codo a codo con tu equipo. Modelamos la pieza en 3D asegurando que el diseño sea perfecto tanto para su funcionalidad final como para su viabilidad y eficiencia en la fabricación.',
+        icono: PenTool
+    },
+    {
+        titulo: 'Piezas de prueba y ajuste',
+        descripcion: 'No dejamos nada al azar. Realizamos prototipos para validar tolerancias, ensamble y comportamiento. Ajustamos cada mínimo detalle antes de comprometer la matricería definitiva.',
+        icono: Wrench
+    },
+    {
+        titulo: 'Fabricación de matricería',
+        descripcion: 'Construimos el molde definitivo (matriz) con precisión micrométrica. Utilizamos aceros y materiales de alta durabilidad diseñados para soportar regímenes de producción intensivos y continuos.',
+        icono: Hammer
+    },
+    {
+        titulo: 'Inyección de la pieza',
+        descripcion: 'Iniciamos la producción en serie en nuestras inyectoras autónomas. Mantenemos un monitoreo constante bajo normas ISO 9001:2015 para garantizar calidad total y una tasa de cero rechazos.',
+        icono: Factory
+    }
+];
+
 export default function Inyeccion() {
     return (
         <>
             <HeroInyeccion />
-            {/*Hero viejo
-            <section className="bg-sielec-dark text-white py-24 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_left,#2d6bbf_0%,#1a2b4a_70%)]" />
-                <motion.div
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.22, 0.12] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-10 right-10 w-72 h-72 bg-sielec-blue rounded-full blur-3xl pointer-events-none"
-                />
-                <motion.div
-                    animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.16, 0.08] }}
-                    transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-                    className="absolute bottom-0 left-1/4 w-96 h-96 bg-sielec-light rounded-full blur-3xl pointer-events-none"
-                />
-                <div className="container relative mx-auto px-4 md:px-8 max-w-7xl">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="max-w-3xl"
-                    >
-                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sielec-blue/20 text-sielec-light border border-sielec-light/30 text-sm font-semibold mb-6">
-                            <Factory size={16} /> Inyección de Polímeros
-                        </div>
-                        <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
-                            Precisión en cada{' '}
-                            <span className="text-sielec-light">milímetro.</span>
-                        </h1>
-                        <p className="text-xl text-white/70 leading-relaxed">
-                            Fabricamos piezas plásticas de alta complejidad para la industria automotriz, alimenticia y de consumo masivo. Certificados ISO 9001:2015 con laboratorio de inspección propio.
-                        </p>
-                    </motion.div>
-                </div>
-            </section>*/}
 
             <section id="inyeccion" className="py-24 bg-white border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
@@ -132,7 +127,77 @@ export default function Inyeccion() {
                 </div>
             </section>
 
-            {/*Capacidades */}
+            {/* NUEVA SECCIÓN: ¿Cómo trabajamos? (Timeline Vertical) */}
+            <section className="py-24 bg-white border-b border-border">
+                <div className="container mx-auto px-4 md:px-8 max-w-4xl">
+                    <div className="mb-16 text-center">
+                        <motion.h2
+                            initial={{ opacity: 0, y: -20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-sielec-dark mb-4 tracking-tight"
+                        >
+                            Nuestro Proceso de Trabajo
+                        </motion.h2>
+
+                        <motion.div
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="h-1.5 w-20 bg-sielec-blue mx-auto mb-6 rounded-full"
+                        />
+                        <p className="text-lg text-sielec-text">
+                            Acompañamos tu proyecto desde la concepción de la idea hasta la producción en serie.
+                        </p>
+                    </div>
+
+                    {/* Línea de Tiempo (Vertical Timeline) */}
+                    <div className="relative border-l-2 border-sielec-blue/20 ml-4 md:ml-8 space-y-12">
+                        {pasosInyeccion.map((paso, index) => {
+                            const Icono = paso.icono;
+                            return (
+                                <motion.div
+                                    key={index}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true, margin: "-50px" }}
+                                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                                    className="relative pl-10 md:pl-16"
+                                >
+                                    {/* Círculo conector en la línea */}
+                                    <div className="absolute -left-[21px] top-4 w-10 h-10 bg-white border-4 border-sielec-blue rounded-full flex items-center justify-center z-10 shadow-sm">
+                                        <div className="w-3 h-3 bg-sielec-blue rounded-full animate-pulse" />
+                                    </div>
+
+                                    {/* Tarjeta de contenido */}
+                                    <div className="bg-secondary p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all relative overflow-hidden group">
+                                        {/* Icono de fondo (Marca de agua) */}
+                                        <div className="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity duration-300 transform group-hover:scale-110 group-hover:-rotate-12 pointer-events-none">
+                                            <Icono className="w-48 h-48 text-sielec-blue" />
+                                        </div>
+
+                                        <div className="relative z-10">
+                                            <div className="text-sielec-blue font-bold text-sm mb-2 tracking-widest uppercase">
+                                                Fase 0{index + 1}
+                                            </div>
+                                            <h3 className="text-2xl font-bold text-sielec-dark mb-3">
+                                                {paso.titulo}
+                                            </h3>
+                                            <p className="text-sielec-text leading-relaxed">
+                                                {paso.descripcion}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+
+            {/* Capacidades Técnicas */}
             <section className="py-24 bg-secondary border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                     <div className="mb-16 max-w-2xl">
