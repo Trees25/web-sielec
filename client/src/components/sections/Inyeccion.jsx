@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Factory, ShieldCheck, Cpu, Lightbulb, PenTool, Wrench, Hammer } from 'lucide-react';
+import { Factory, ShieldCheck, Cpu, Lightbulb, PenTool, Wrench, Hammer, ChevronLeft, ChevronRight } from 'lucide-react';
+import useEmblaCarousel from 'embla-carousel-react';
 import HeroInyeccion from '../animaciones/HeroInyeccion';
 
 const materiales = ['Polipropileno (PP)', 'Poliamida (PA)', 'ABS', 'Polietileno (PE)', 'PVC rígido', 'Acetal (POM)'];
@@ -39,7 +40,65 @@ const pasosInyeccion = [
     }
 ];
 
+const trabajosDestacados = [
+    {
+        titulo: 'Línea Automotriz Hutchinson',
+        descripcion: 'Fabricación de válvulas de purga, conectores y clips específicos para las líneas de montaje de Toyota, Peugeot y Ford. Matricería de alta complejidad.',
+        imagen: '/polimeros1.webp'
+    },
+    {
+        titulo: 'Piezas Técnicas y Cubiertas',
+        descripcion: 'Componentes estructurales y cubiertas plásticas de alta resistencia para entornos industriales, asegurando durabilidad y protección.',
+        imagen: '/polimeros3.webp'
+    },
+    {
+        titulo: 'Producción a Gran Escala',
+        descripcion: 'Fabricación masiva de componentes cilíndricos con tolerancias milimétricas. Operación 24/7 asegurando volumen y homogeneidad en cada lote.',
+        imagen: '/polimeros5.webp'
+    },
+    {
+        titulo: 'Conducción de Fluidos',
+        descripcion: 'Desarrollo de sistemas de tuberías y mangueras complejas con conectores integrados para el exigente sector automotor.',
+        imagen: '/polimeros4.webp'
+    },
+    {
+        titulo: 'Artículos de Librería (Edding)',
+        descripcion: 'Inyección multicromática de alta precisión para tapas y cuerpos de marcadores de primera línea. Calidad estética y funcional impecable.',
+        imagen: '/polimeros2.webp'
+    }
+];
+
 export default function Inyeccion() {
+    // ESTADO Y REFERENCIAS DE EMBLA CAROUSEL
+    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    // FUNCIONES DE NAVEGACIÓN VINCULADAS A EMBLA
+    const scrollPrev = useCallback(() => {
+        if (emblaApi) emblaApi.scrollPrev();
+    }, [emblaApi]);
+
+    const scrollNext = useCallback(() => {
+        if (emblaApi) emblaApi.scrollNext();
+    }, [emblaApi]);
+
+    const scrollTo = useCallback((index) => {
+        if (emblaApi) emblaApi.scrollTo(index);
+    }, [emblaApi]);
+
+    // DETECTAR CUANDO CAMBIA DE SLIDE (para actualizar los puntitos)
+    const onSelect = useCallback(() => {
+        if (!emblaApi) return;
+        setCurrentIndex(emblaApi.selectedScrollSnap());
+    }, [emblaApi, setCurrentIndex]);
+
+    useEffect(() => {
+        if (!emblaApi) return;
+        onSelect();
+        emblaApi.on('select', onSelect);
+        emblaApi.on('reInit', onSelect);
+    }, [emblaApi, onSelect]);
+
     return (
         <>
             <HeroInyeccion />
@@ -90,7 +149,7 @@ export default function Inyeccion() {
                             <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-sielec-light/20 rounded-full blur-3xl group-hover:bg-sielec-light/40 transition-colors duration-500"></div>
                         </motion.div>
 
-                        {/* Tarjeta 2: ISO — fondo azul oscuro del logo */}
+                        {/* Tarjeta 2: ISO */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
                             className="md:col-span-2 bg-sielec-dark rounded-3xl p-8 text-white flex items-center gap-6"
@@ -104,7 +163,7 @@ export default function Inyeccion() {
                             </div>
                         </motion.div>
 
-                        {/* Tarjeta 3: Métricas — azul brillante del logo */}
+                        {/* Tarjeta 3: Métricas */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
                             className="md:col-span-1 bg-sielec-blue rounded-3xl p-8 text-white flex flex-col justify-center items-center text-center"
@@ -127,7 +186,7 @@ export default function Inyeccion() {
                 </div>
             </section>
 
-            {/* NUEVA SECCIÓN: ¿Cómo trabajamos? (Timeline Vertical) */}
+            {/* ¿Cómo trabajamos? */}
             <section className="py-24 bg-white border-b border-border">
                 <div className="container mx-auto px-4 md:px-8 max-w-4xl">
                     <div className="mb-16 text-center">
@@ -153,7 +212,6 @@ export default function Inyeccion() {
                         </p>
                     </div>
 
-                    {/* Línea de Tiempo (Vertical Timeline) */}
                     <div className="relative border-l-2 border-sielec-blue/20 ml-4 md:ml-8 space-y-12">
                         {pasosInyeccion.map((paso, index) => {
                             const Icono = paso.icono;
@@ -166,14 +224,11 @@ export default function Inyeccion() {
                                     transition={{ duration: 0.5, delay: index * 0.1 }}
                                     className="relative pl-10 md:pl-16"
                                 >
-                                    {/* Círculo conector en la línea */}
                                     <div className="absolute -left-[21px] top-4 w-10 h-10 bg-white border-4 border-sielec-blue rounded-full flex items-center justify-center z-10 shadow-sm">
                                         <div className="w-3 h-3 bg-sielec-blue rounded-full animate-pulse" />
                                     </div>
 
-                                    {/* Tarjeta de contenido */}
                                     <div className="bg-secondary p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all relative overflow-hidden group">
-                                        {/* Icono de fondo (Marca de agua) */}
                                         <div className="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity duration-300 transform group-hover:scale-110 group-hover:-rotate-12 pointer-events-none">
                                             <Icono className="w-48 h-48 text-sielec-blue" />
                                         </div>
@@ -194,6 +249,99 @@ export default function Inyeccion() {
                             );
                         })}
                     </div>
+                </div>
+            </section>
+
+            {/* SECCIÓN: NUESTROS TRABAJOS (EMBLA CAROUSEL) */}
+            <section className="py-24 bg-sielec-dark border-b border-sielec-light/20 overflow-hidden">
+                <div className="container mx-auto px-4 md:px-8 max-w-5xl">
+
+                    <div className="mb-12 text-center">
+                        <motion.h2
+                            initial={{ opacity: 0, y: -20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-3xl md:text-4xl font-extrabold text-white mb-4 tracking-tight"
+                        >
+                            Nuestros Trabajos
+                        </motion.h2>
+
+                        <motion.div
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="h-1.5 w-20 bg-sielec-blue mx-auto mb-6 rounded-full"
+                        />
+                        <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+                            Explora algunos de los componentes que fabricamos día a día con precisión para distintas industrias.
+                        </p>
+                    </div>
+
+                    {/* CONTENEDOR PRINCIPAL DEL CARRUSEL Y NAVEGACIÓN */}
+                    <div className="relative w-full h-[450px] md:h-[550px] rounded-3xl shadow-2xl bg-slate-900 group">
+
+                        {/* VIEWPORT DE EMBLA (Oculta el desbordamiento) */}
+                        <div className="overflow-hidden w-full h-full rounded-3xl" ref={emblaRef}>
+                            {/* CONTENEDOR DE LA PISTA */}
+                            <div className="flex h-full touch-pan-y">
+                                {trabajosDestacados.map((trabajo, index) => (
+
+                                    <div key={index} className="relative flex-[0_0_100%] min-w-0 h-full">
+                                        {/* Imagen de fondo */}
+                                        <div
+                                            className="absolute inset-0 bg-cover bg-center pointer-events-none"
+                                            style={{ backgroundImage: `url('${trabajo.imagen}')` }}
+                                        ></div>
+
+                                        {/* Overlay oscuro (Reforzado para mejor lectura en mobile) */}
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent pointer-events-none"></div>
+
+                                        {/* Textos Ajustados */}
+                                        <div className="absolute bottom-0 left-0 w-full p-6 pb-14 md:p-12 md:px-24 md:pb-16 md:w-4/5 pointer-events-none z-10">
+                                            <h3 className="text-xl sm:text-2xl md:text-5xl font-extrabold text-white mb-2 md:mb-4 leading-tight drop-shadow-lg">
+                                                {trabajo.titulo}
+                                            </h3>
+                                            <p className="text-sm md:text-xl text-slate-200 leading-relaxed font-medium drop-shadow-md">
+                                                {trabajo.descripcion}
+                                            </p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* BOTONES DE NAVEGACIÓN (Ocultos en celular, visibles en escritorio) */}
+                        <button
+                            onClick={scrollPrev}
+                            className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 w-14 h-14 items-center justify-center rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-xl transition-all z-10"
+                        >
+                            <ChevronLeft className="w-8 h-8" />
+                        </button>
+                        <button
+                            onClick={scrollNext}
+                            className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 w-14 h-14 items-center justify-center rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-xl transition-all z-10"
+                        >
+                            <ChevronRight className="w-8 h-8" />
+                        </button>
+
+                        {/* INDICADORES (Puntos centrados abajo) */}
+                        <div className="absolute bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+                            {trabajosDestacados.map((_, index) => (
+                                <button
+                                    key={index}
+                                    onClick={() => scrollTo(index)}
+                                    aria-label={`Ir a diapositiva ${index + 1}`}
+                                    className={`w-3 h-3 md:w-3.5 md:h-3.5 rounded-full transition-all duration-300 border-2 ${index === currentIndex
+                                        ? 'bg-sielec-blue border-sielec-blue scale-110'
+                                        : 'bg-transparent border-white hover:bg-white/50'
+                                        }`}
+                                />
+                            ))}
+                        </div>
+                    </div>
+
                 </div>
             </section>
 
@@ -252,7 +400,6 @@ export default function Inyeccion() {
                             ))}
                         </div>
                     </div>
-
                 </div>
             </section>
         </>

@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Sun, Zap, BarChart3, Leaf, TrendingDown, Shield, Clock, Droplets, FileText } from 'lucide-react';
 import HeroSolar from '../animaciones/HeroEnergiaSolar.jsx'; // Asegúrate de que la ruta sea correcta
-// import AnimacionEnergia from '../animaciones/SVGEnergiaSolar.jsx'; // Comentado hasta que decidas dónde ubicarlo
 
 const servicios = [
     {

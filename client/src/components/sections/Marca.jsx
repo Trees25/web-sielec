@@ -4,8 +4,17 @@ import { Target, Eye } from 'lucide-react';
 
 export default function Marca() {
     return (
-        <section className="py-24 bg-sielec-deepest border-t border-sielec-light/15">
-            <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+        <section
+            className="relative py-24 border-t border-sielec-light/15 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: "url('/taller.jpg')" }}
+        >
+            {/* 2. OVERLAY (Capa oscura) */}
+            {/* Si prefieres usar tu color personalizado, puedes cambiar bg-[#0f172a] por bg-sielec-deepest */}
+            <div className="absolute inset-0 bg-[#0f172a]/90"></div>
+
+            {/* 3. CONTENEDOR CON z-10 */}
+            {/* El z-10 y relative son cruciales para que el texto quede por encima de la capa oscura */}
+            <div className="container relative z-10 mx-auto px-4 md:px-8 max-w-7xl">
 
                 <div className="text-center mb-16">
                     <motion.h2
