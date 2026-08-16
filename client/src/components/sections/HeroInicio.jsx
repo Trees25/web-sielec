@@ -5,8 +5,8 @@ const imagenesFondo = [
     '/oficina1.webp',
     '/panelesSolares.webp',
     '/entrada1.webp',
-    '/server.webp',
-    '/entrada2.webp'
+    '/server.webp'
+    //'/entrada2.webp'
 ];
 
 export default function Hero() {
@@ -26,7 +26,6 @@ export default function Hero() {
         <section className="relative min-h-[80vh] md:min-h-screen text-white overflow-hidden flex flex-col justify-center md:justify-start pt-24 md:pt-16 px-4 md:px-8 pb-20 z-0">
 
             {/* 2. CARRUSEL DE FONDO ANIMADO */}
-            {/* z-[-2] asegura que quede bien al fondo */}
             <div className="absolute inset-0 z-[-2] bg-[#0f172a]">
                 <AnimatePresence>
                     <motion.div
@@ -42,7 +41,6 @@ export default function Hero() {
             </div>
 
             {/* 3. OVERLAY (Capa oscura) */}
-            {/* z-[-1] lo pone justo encima de la imagen pero debajo del texto */}
             <div className="absolute inset-0 bg-[#0f172a]/70 z-[-1] pointer-events-none"></div>
 
             {/* Blob decorativo */}
