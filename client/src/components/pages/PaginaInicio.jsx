@@ -5,7 +5,6 @@ import Contacto from '../layout/Contacto';
 import Marca from '../sections/Marca';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-// Agregamos Building2 a las importaciones de lucide-react
 import { Settings, Factory, HardHat, Sun, Building2, ArrowRight } from 'lucide-react';
 
 const servicios = [

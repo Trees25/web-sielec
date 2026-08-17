@@ -1,85 +1,75 @@
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
+const imagenesFondo = [
+    '/oficina1.webp',
+    '/panelesSolares.webp',
+    '/entrada1.webp',
+    '/server.webp'
+    //'/entrada2.webp'
+];
 
 export default function Hero() {
+    const [imagenActual, setImagenActual] = useState(0);
+
+    useEffect(() => {
+        const intervalo = setInterval(() => {
+            setImagenActual((prevIndex) =>
+                prevIndex === imagenesFondo.length - 1 ? 0 : prevIndex + 1
+            );
+        }, 5000);
+
+        return () => clearInterval(intervalo);
+    }, []);
+
     return (
-        <section className="relative w-full overflow-hidden bg-secondary py-24 md:py-32">
-            {/* Blob decorativo azul del logo */}
-            <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3">
-                <div className="w-[600px] h-[600px] rounded-full bg-sielec-light blur-3xl opacity-30" />
+        <section className="relative min-h-[80vh] md:min-h-screen text-white overflow-hidden flex flex-col justify-center md:justify-start pt-24 md:pt-16 px-4 md:px-8 pb-20 z-0">
+
+            {/* 2. CARRUSEL DE FONDO ANIMADO */}
+            <div className="absolute inset-0 z-[-2] bg-[#0f172a]">
+                <AnimatePresence>
+                    <motion.div
+                        key={imagenActual}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 1.5, ease: "easeInOut" }}
+                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                        style={{ backgroundImage: `url('${imagenesFondo[imagenActual]}')` }}
+                    />
+                </AnimatePresence>
             </div>
 
-            <div className="container relative mx-auto px-4 md:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* 3. OVERLAY (Capa oscura) */}
+            <div className="absolute inset-0 bg-[#0f172a]/70 z-[-1] pointer-events-none"></div>
 
-                    {/* TEXTOS Y CTAs */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="flex flex-col gap-6"
-                    >
-                        {/* Badge 
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted text-sielec-blue text-sm font-semibold w-fit">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sielec-light opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-sielec-blue"></span>
-                            </span>
-                            Representante Oficial FESTO
-                        </div>*/}
+            {/* Blob decorativo */}
+            <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3 z-[-1]">
+                <div className="w-[600px] h-[600px] rounded-full bg-sielec-light blur-3xl opacity-20" />
+            </div>
 
-                        <h1 className="text-4xl md:text-6xl font-extrabold text-sielec-dark leading-[1.1] tracking-tight">
-                            Ingeniería, Automatización y Control para una{' '}
-                            <span className="text-sielec-blue">Industria sin límites.</span>
-                        </h1>
+            {/* 4. CONTENEDOR DE CONTENIDO */}
+            {/* Ahora que el section maneja la posición, este div solo centra horizontalmente */}
+            <div className="container relative z-10 mx-auto flex flex-col items-center text-center">
 
-                        <p className="text-lg md:text-xl text-sielec-text max-w-lg leading-relaxed">
-                            Soluciones integrales de automatización y polímeros de alta precisión. Stock permanente en San Juan para eliminar tus tiempos de inactividad.
-                        </p>
-                        {/* 
-                        <div className="flex flex-col sm:flex-row gap-4 mt-4">
-                            <button className="flex items-center justify-center gap-2 px-8 py-4 bg-sielec-dark hover:bg-sielec-blue text-white rounded-lg font-bold transition-all shadow-md">
-                                Consultar Stock
-                                <ChevronRight size={20} />
-                            </button>
-                            <button className="flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-muted text-sielec-dark border border-border rounded-lg font-bold transition-all shadow-sm">
-                                Ingeniería a Medida
-                            </button>
-                        </div> */}
-                    </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="flex flex-col items-center gap-6"
+                >
+                    <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-[1.2] tracking-tight">
+                        Precisión en cada <br />
+                        <span className="text-[#5b8bc6]">milímetro.</span>
+                    </h1>
 
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="hidden md:block relative h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl"
-                    >
-                        <img
-                            src="/inicio_sielec3.jpg"
-                            alt="Sede de Sielec S.R.L. en San Juan"
-                            className="w-full h-full object-cover object-center"
-                        />
-                    </motion.div>
+                    <p className="text-base md:text-lg text-slate-200 max-w-3xl leading-relaxed mt-2 font-medium">
+                        Fabricamos piezas plásticas de alta complejidad para la industria <br className="hidden md:block" />
+                        automotriz, alimenticia y de consumo masivo. Certificados ISO 9001:2015 <br className="hidden md:block" />
+                        con laboratorio de inspección propio.
+                    </p>
+                </motion.div>
 
-
-                    {/* IMAGEN PRINCIPAL aca esta las fotos original que desaparecia y aparecia
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="hidden md:block relative h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl"
-                    >
-                        <FadeSlider
-                            imagenes={[
-                                inicio_sielec,
-                                inicio_sielec2,
-                                inicio_sielec3
-                            ]}
-                            intervalo={5000}
-                        />
-                    </motion.div>  */}
-
-                </div>
             </div>
         </section>
     );
