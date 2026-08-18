@@ -2,11 +2,26 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const imagenesFondo = [
-    '/oficina1.webp',
-    '/panelesSolares.webp',
-    '/entrada1.webp',
-    '/server.webp'
-    //'/entrada2.webp'
+    '/carrusellnicio/alarma.webp',
+    '/carrusellnicio/camara.webp',
+    '/carrusellnicio/entrada2.webp',
+    '/carrusellnicio/estacion_trabajo.webp',
+    '/carrusellnicio/grua.webp',
+    '/carrusellnicio/grua2.webp',
+    '/carrusellnicio/izaje.webp',
+    '/carrusellnicio/laboratorio.webp',
+    '/carrusellnicio/panel_electrico.webp',
+    '/carrusellnicio/panel_solar1.webp',
+    '/carrusellnicio/panel_solar2.webp',
+    '/carrusellnicio/pantalla_camara.webp',
+    '/carrusellnicio/server.webp',
+    '/carrusellnicio/sirena.webp',
+    '/carrusellnicio/tablero.webp',
+    '/carrusellnicio/tablero2.webp',
+    '/carrusellnicio/tablero3.webp',
+    '/carrusellnicio/tablero4.webp',
+    '/carrusellnicio/trabajo1.webp',
+    '/carrusellnicio/tubos.webp'
 ];
 
 export default function Hero() {
@@ -64,9 +79,8 @@ export default function Hero() {
                     </h1>
 
                     <p className="text-base md:text-lg text-slate-200 max-w-3xl leading-relaxed mt-2 font-medium">
-                        Fabricamos piezas plásticas de alta complejidad para la industria <br className="hidden md:block" />
-                        automotriz, alimenticia y de consumo masivo. Certificados ISO 9001:2015 <br className="hidden md:block" />
-                        con laboratorio de inspección propio.
+                        Somos una empresa con mas de 30 años de experiencia brindado soluciones de automatizacion instrumentacion y control para la industria en gerenal y minera
+                        Tambien contamos con un area de venta de insumos, inyeccion de polimeros y energias renovables.
                     </p>
                 </motion.div>
 
