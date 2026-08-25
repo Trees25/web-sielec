@@ -64,7 +64,6 @@ export default function Hero() {
             </div>
 
             {/* 4. CONTENEDOR DE CONTENIDO */}
-            {/* Ahora que el section maneja la posición, este div solo centra horizontalmente */}
             <div className="container relative z-10 mx-auto flex flex-col items-center text-center">
 
                 <motion.div
@@ -73,14 +72,14 @@ export default function Hero() {
                     transition={{ duration: 0.5, delay: 0.2 }}
                     className="flex flex-col items-center gap-6"
                 >
-                    <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-[1.2] tracking-tight">
-                        Precisión en cada <br />
-                        <span className="text-[#5b8bc6]">milímetro.</span>
+                    <h1 className="text-5xl md:text-6xl font-extrabold text-white leading-[1.2] tracking-tight">
+                        Líderes en soluciones de<br />
+                        <span className="text-[#5b8bc6]">automatización, control y tecnología industrial.</span>
                     </h1>
 
-                    <p className="text-base md:text-lg text-slate-200 max-w-3xl leading-relaxed mt-2 font-medium">
-                        Somos una empresa con mas de 30 años de experiencia brindado soluciones de automatizacion instrumentacion y control para la industria en gerenal y minera
-                        Tambien contamos con un area de venta de insumos, inyeccion de polimeros y energias renovables.
+                    <p className="text-base md:text-lg text-slate-200 max-w-2xl leading-relaxed mt-2 font-medium">
+                        Respaldados por más de 30 años de experiencia en el sector industrial y minero, brindamos soluciones integrales de automatización e instrumentación diseñadas a la medida de cada proceso.
+                        Diversificamos nuestras capacidades para ofrecerte una cobertura 360°: venta de insumos, inyección de polímeros y desarrollo de proyectos de energías renovables.<br className="hidden md:block" />
                     </p>
                 </motion.div>
 
